@@ -1,0 +1,16 @@
+{
+  "name": "lead-platform",
+  "version": "1.0.0",
+  "description": "Lead management platform for a small sales team — public capture form, role-based CRM, JSON API.",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node src/seed.js",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lead Platform</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">Lead<span>Flow</span></div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="capture" class="active">Public Form</button>
+    <button data-tab="login" id="tab-login">Login</button>
+    <button data-tab="dashboard" id="tab-dashboard" class="hidden">Dashboard</button>
+    <button data-tab="team" id="tab-team" class="hidden">Team</button>
+  </nav>
+  <div id="whoami"></div>
+</header>
+
+<main>
+
+  <!-- PUBLIC CAPTURE FORM -->
+  <section id="view-capture" class="card">
+    <h1>Talk to our sales team</h1>
+    <p class="lede">Tell us a bit about you and we'll follow up shortly. No account needed.</p>
+    <form id="capture-form" class="form-grid">
+      <div><label>Name *</label><input name="name" required minlength="2" /></div>
+      <div><label>Email *</label><input name="email" type="email" required /></div>
+      <div><label>Phone</label><input name="phone" /></div>
+      <div><label>Company</label><input name="company" /></div>
+      <div class="full"><label>How did you hear about us?</label><input name="source" placeholder="e.g. Google, referral, event" /></div>
+      <div class="full"><button class="btn" type="submit">Submit</button></div>
+    </form>
+    <div id="capture-msg"></div>
+  </section>
+
+  <!-- LOGIN -->
+  <section id="view-login" class="card hidden">
+    <h1>Team login</h1>
+    <p class="lede">Admin and sales team members sign in here.</p>
+    <form id="login-form" class="form-grid" style="max-width:380px">
+      <div class="full"><label>Email</label><input name="email" type="email" required /></div>
+      <div class="full"><label>Password</label><input name="password" type="password" required /></div>
+      <div class="full"><button class="btn" type="submit">Log in</button></div>
+    </form>
+    <div id="login-msg"></div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="view-dashboard" class="card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h1 style="margin-bottom:0">Leads</h1>
+      <button class="btn btn-small" id="new-lead-btn">+ New lead</button>
+    </div>
+    <div class="filters" style="margin-top:18px">
+      <div class="field">
+        <label>Status</label>
+        <select id="filter-status">
+          <option value="">All</option>
+          <option value="new">New</option>
+          <option value="contacted">Contacted</option>
+          <option value="qualified">Qualified</option>
+          <option value="proposal">Proposal</option>
+          <option value="won">Won</option>
+          <option value="lost">Lost</option>
+        </select>
+      </div>
+      <div class="field" id="filter-assigned-wrap">
+        <label>Assigned to</label>
+        <select id="filter-assigned"><option value="">Anyone</option><option value="unassigned">Unassigned</option></select>
+      </div>
+      <div class="field" style="flex:1">
+        <label>Search</label>
+        <input id="filter-search" placeholder="Name, email, or company" />
+      </div>
+      <button class="btn secondary" id="apply-filters">Apply</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Company</th><th>Status</th><th>Assigned</th><th>Created</th></tr>
+      </thead>
+      <tbody id="leads-tbody"></tbody>
+    </table>
+
+    <div class="pagination">
+      <button class="btn secondary btn-small" id="prev-page">Prev</button>
+      <span id="page-info"></span>
+      <button class="btn secondary btn-small" id="next-page">Next</button>
+    </div>
+  </section>
+
+  <!-- TEAM (admin only) -->
+  <section id="view-team" class="card hidden">
+    <h1>Team</h1>
+    <table style="margin-bottom:20px">
+      <thead><tr><th>Name</th><th>Email</th><th>Role</th></tr></thead>
+      <tbody id="users-tbody"></tbody>
+    </table>
+    <h2>Add team member</h2>
+    <form id="new-user-form" class="form-grid" style="max-width:500px">
+      <div><label>Name</label><input name="name" required /></div>
+      <div><label>Email</label><input name="email" type="email" required /></div>
+      <div><label>Password</label><input name="password" type="password" required minlength="8" /></div>
+      <div>
+        <label>Role</label>
+        <select name="role"><option value="member">Member</option><option value="admin">Admin</option></select>
+      </div>
+      <div class="full"><button class="btn" type="submit">Create user</button></div>
+    </form>
+    <div id="new-user-msg"></div>
+  </section>
+
+</main>
+
+<!-- LEAD DETAIL MODAL -->
+<div id="modal-overlay" class="overlay hidden">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h2 id="modal-title" style="margin-bottom:2px"></h2>
+        <span class="status-pill" id="modal-status-pill"></span>
+      </div>
+      <button id="modal-close">&times;</button>
+    </div>
+
+    <div class="detail-grid" id="modal-detail"></div>
+
+    <div id="modal-controls" style="margin-bottom:20px"></div>
+
+    <h2>Notes</h2>
+    <ul class="timeline" id="modal-notes"></ul>
+    <form id="note-form" style="display:flex; gap:8px; margin:10px 0 20px">
+      <input name="body" placeholder="Add a note..." style="flex:1" required />
+      <button class="btn btn-small" type="submit">Add</button>
+    </form>
+
+    <h2>Activity</h2>
+    <ul class="timeline" id="modal-activity"></ul>
+  </div>
+</div>
+
+<footer class="credit">
+  Built for <a href="https://digitalheroesco.com" target="_blank" rel="noopener">Digital Heroes Training Task</a>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
